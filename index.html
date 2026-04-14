@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Memories | Jean Agpalasin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f3ede5;
+            color: #5c3d2e;
+            min-height: 100vh;
+        }
+
+       
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjciIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDQiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #8b5e3c;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .divider {
+            width: 50px;
+            height: 1px;
+            background: #c4aa8c;
+            margin: 0.7rem auto;
+        }
+
+        .student-name {
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #a67c52;
+        }
+
+        /* Folder Button */
+        .folder-section {
+            text-align: center;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .folder-btn {
+            background: #e8ddd0;
+            border: 1px solid #d4c4b0;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #8b5e3c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .folder-btn:hover {
+            background: #dfd0c0;
+            color: #6b4428;
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #dcccb8;
+        }
+
+        .gallery-header h2 {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: #a67c52;
+            text-transform: uppercase;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid #dcccb8;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #a67c52;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .refresh-btn:hover {
+            background: #e8ddd0;
+        }
+
+        /* POLAROID STYLE */
+        .polaroid-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 1rem 1rem 1.5rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 20px 35px -12px rgba(60, 45, 30, 0.2);
+            transition: all 0.35s ease;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            transform: rotate(0deg);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-6px) rotate(0.5deg);
+            box-shadow: 0 28px 40px -16px rgba(60, 45, 30, 0.25);
+        }
+
+        .polaroid-image {
+            background: #f9f2e8;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .polaroid-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .polaroid:hover .polaroid-image img {
+            transform: scale(1.01);
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            padding: 0.3rem 0.5rem;
+        }
+
+        .polaroid-caption p {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: #8b5e3c;
+            text-transform: uppercase;
+            font-family: 'Inter', monospace;
+        }
+
+        .polaroid-date {
+            text-align: center;
+            margin-top: 0.3rem;
+        }
+
+        .polaroid-date span {
+            font-size: 0.55rem;
+            font-weight: 400;
+            color: #b88b62;
+            letter-spacing: 1px;
+            font-family: 'Inter', monospace;
+        }
+
+        /* Loading & Empty States */
+        .loading-message, .empty-message {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 250, 242, 0.7);
+            border-radius: 20px;
+            color: #a67c52;
+            font-weight: 400;
+            border: 1px solid #efe2d4;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 0.8rem;
+            border: 2px solid #e8ddd0;
+            border-top-color: #a67c52;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: #c4a882;
+            border-top: 1px solid #e2d5c4;
+            padding-top: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 1.2rem;
+                justify-content: flex-start;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .folder-btn {
+                padding: 0.6rem 2rem;
+                font-size: 0.7rem;
+            }
+            .polaroid {
+                max-width: 95%;
+                padding: 0.8rem 0.8rem 1.2rem 0.8rem;
+            }
+            .polaroid-caption p {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Memories</h1>
+        <div class="divider"></div>
+        <div class="student-name">Ritney Jean Agpalasin | BSIT III-F1</div>
+    </div>
+
+    <div class="folder-section">
+        <button id="folderBtn" class="folder-btn">
+            view gallery
+        </button>
+    </div>
+
+    <div id="gallerySection" class="gallery-section hidden">
+        <div class="gallery-header">
+            <h2>polaroid collection</h2>
+            <button id="refreshGalleryBtn" class="refresh-btn">
+                refresh
+            </button>
+        </div>
+        <div id="image-container" class="polaroid-wrapper">
+            <div class="loading-message">
+                <div class="spinner"></div>
+                loading...
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>web server | file server</p>
+    </div>
+</div>
+
+<script>
+    
+    const FILE_ID = "1rKiFr-7oQvcmwBXVUPfkdRuLfzoTXavE";
+    const CAPTION = "a moment in time";
+    
+    const IMAGE_URLS = [
+        `https://drive.google.com/thumbnail?id=${FILE_ID}&sz=w800`,
+        `https://drive.google.com/uc?export=view&id=${FILE_ID}`,
+        `https://drive.google.com/uc?export=download&id=${FILE_ID}`
+    ];
+    
+    let isGalleryOpen = false;
+    let currentUrlIndex = 0;
+    
+    const today = new Date();
+    const formattedDate = `${today.toLocaleString('default', { month: 'short' }).toUpperCase()} ${today.getDate()}, ${today.getFullYear()}`;
+    
+    function renderPolaroidWithUrl(imageUrl) {
+        const container = document.getElementById('image-container');
+        if (!container) return;
+        
+        const html = `
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="${imageUrl}" alt="polaroid photograph" 
+                         onerror="this.onerror=null; this.src='${IMAGE_URLS[1]}';">
+                </div>
+                <div class="polaroid-caption">
+                    <p>${CAPTION}</p>
+                </div>
+                <div class="polaroid-date">
+                    <span>${formattedDate}</span>
+                </div>
+            </div>
+        `;
+        container.innerHTML = html;
+    }
+    
+    function tryLoadImage() {
+        const container = document.getElementById('image-container');
+        if (!container) return;
+        
+        if (currentUrlIndex >= IMAGE_URLS.length) {
+            container.innerHTML = `
+                <div class="empty-message">
+                    unable to load image
+                </div>
+            `;
+            return;
+        }
+        
+        const testImg = new Image();
+        let timeoutId = setTimeout(() => {
+            testImg.src = '';
+            currentUrlIndex++;
+            tryLoadImage();
+        }, 6000);
+        
+        testImg.onload = () => {
+            clearTimeout(timeoutId);
+            renderPolaroidWithUrl(IMAGE_URLS[currentUrlIndex]);
+        };
+        
+        testImg.onerror = () => {
+            clearTimeout(timeoutId);
+            currentUrlIndex++;
+            tryLoadImage();
+        };
+        
+        testImg.src = IMAGE_URLS[currentUrlIndex];
+    }
+    
+    function loadGallery() {
+        const container = document.getElementById('image-container');
+        if (container) {
+            container.innerHTML = `
+                <div class="loading-message">
+                    <div class="spinner"></div>
+                    loading...
+                </div>
+            `;
+        }
+        currentUrlIndex = 0;
+        tryLoadImage();
+    }
+    
+    function refreshGallery() {
+        if (isGalleryOpen) {
+            loadGallery();
+        }
+    }
+    
+    function showGallery() {
+        const gallerySection = document.getElementById('gallerySection');
+        if (gallerySection) {
+            gallerySection.classList.remove('hidden');
+            isGalleryOpen = true;
+            loadGallery();
+        }
+    }
+    
+    function hideGallery() {
+        const gallerySection = document.getElementById('gallerySection');
+        if (gallerySection) {
+            gallerySection.classList.add('hidden');
+            isGalleryOpen = false;
+        }
+    }
+    
+    function toggleGallery() {
+        if (isGalleryOpen) {
+            hideGallery();
+        } else {
+            showGallery();
+        }
+    }
+    
+    window.addEventListener('DOMContentLoaded', function() {
+        const folderBtn = document.getElementById('folderBtn');
+        const refreshBtn = document.getElementById('refreshGalleryBtn');
+        
+        if (folderBtn) {
+            folderBtn.addEventListener('click', toggleGallery);
+        }
+        
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', refreshGallery);
+        }
+    });
+</script>
+</body>
+</html>
